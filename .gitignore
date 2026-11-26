@@ -1,0 +1,28 @@
+# Environment variables
+.env
+.env.*
+!.env.example
+.env.local
+
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+dist-ssr/
+
+# IDE configuration
+.idea/
+.vscode/
+*.iml
+
+# Logs
+*.log
+npm-debug.log*
+
+# Test coverage
+coverage/
+
+# Operating system
+.DS_Store
+Thumbs.db

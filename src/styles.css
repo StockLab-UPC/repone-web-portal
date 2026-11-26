@@ -1,0 +1,300 @@
+@import '@fontsource-variable/schibsted-grotesk';
+
+/* Repone: the business as a guide map. Flat land on cream water, one grotesk, capsule controls. */
+:root {
+  --water: #f5f1e4;
+  --water-deep: #ebe5d2;
+  --paper: #fffdf6;
+  --ink: #2c2e2a;
+  --ink-soft: #5c5f57;
+  --ink-faint: #8a8c84;
+  --line: rgb(44 46 42 / 14%);
+  --line-strong: rgb(44 46 42 / 32%);
+
+  --land: #8ed462;
+  --land-deep: #5fae3a;
+  --land-soft: #dcf2cc;
+  --land-ink: #2d5e14;
+  --pond: #2ba0ff;
+  --pond-soft: #d4ebff;
+  --pond-ink: #0a5a9e;
+  --sun: #f5e211;
+  --sun-soft: #fbf3a8;
+  --sun-ink: #6a5f00;
+  --coral: #ff705d;
+  --coral-soft: #ffd9d2;
+  --coral-ink: #a8301f;
+  --lilac: #ebc1ff;
+
+  --radius-sheet: 28px;
+  --focus: 0 0 0 3px var(--water), 0 0 0 5px var(--ink);
+
+  /* Motion: pressed things answer at once (Emil Kowalski); only the coast takes its time. */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-coast: cubic-bezier(0.34, 1.18, 0.64, 1);
+  --duration-press: 160ms;
+  --duration-fast: 150ms;
+  --duration-base: 200ms;
+  --duration-coast: 400ms;
+
+  /* Names kept from the first portal so every screen keeps working while it is redrawn. */
+  --brand: var(--ink);
+  --brand-strong: var(--ink);
+  --brand-soft: var(--land-soft);
+  --surface: var(--paper);
+  --page: var(--water);
+  --ok: var(--land-ink);
+  --ok-soft: var(--land-soft);
+  --warn: var(--coral-ink);
+  --warn-soft: var(--coral-soft);
+  --amber: var(--sun-ink);
+  --amber-soft: var(--sun-soft);
+  --muted-soft: var(--water-deep);
+  --radius: 20px;
+  --ring: var(--focus);
+
+  --font: 'Schibsted Grotesk Variable', 'Schibsted Grotesk', system-ui, sans-serif;
+
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--ink);
+  background: var(--water);
+  -webkit-font-smoothing: antialiased;
+  accent-color: var(--land-deep);
+  caret-color: var(--ink);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--water); }
+::selection { background: var(--sun); color: var(--ink); }
+button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+input, select, textarea { font: inherit; color: inherit; }
+a { color: inherit; text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
+h1, h2, h3 { text-wrap: balance; }
+:focus-visible { outline: none; box-shadow: var(--focus); }
+* { scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
+
+/* ---------- Type ---------- */
+.display { font-size: 60px; line-height: 0.95; letter-spacing: -0.04em; font-weight: 800; margin: 0; }
+.section-title { margin: 0; font-size: 21px; font-weight: 800; letter-spacing: -0.025em; line-height: 1.1; }
+.sub { color: var(--ink-soft); margin: 0; font-size: 16px; line-height: 1.5; max-width: 60ch; }
+.muted { color: var(--ink-soft); }
+.num { text-align: right; font-variant-numeric: proportional-nums; }
+.figure { font-variant-numeric: proportional-nums; font-weight: 800; letter-spacing: -0.035em; line-height: 0.9; }
+
+/* ---------- Capsule buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 44px; padding: 0 20px; border-radius: 999px; border: 1.5px solid transparent;
+  background: var(--land); color: var(--ink); font-weight: 700; font-size: 15px; letter-spacing: -0.01em;
+  text-decoration: none; white-space: nowrap;
+  transition: background-color var(--duration-fast) ease, border-color var(--duration-fast) ease,
+    transform var(--duration-press) var(--ease-out);
+}
+.btn:active:not(:disabled) { transform: scale(0.97); }
+.btn:disabled { opacity: 0.5; cursor: default; }
+/* The round ink chip rides the trailing edge of a primary capsule. */
+.btn .chip-dot {
+  display: grid; place-items: center; width: 32px; height: 32px; margin-right: -14px; border-radius: 50%;
+  background: var(--ink); color: var(--water); flex: none;
+  transition: transform var(--duration-base) var(--ease-out);
+}
+.btn-ghost { background: transparent; border-color: var(--ink); }
+.btn-sun { background: var(--sun); }
+.btn-coral { background: var(--coral); }
+.btn-pond { background: var(--pond); }
+.btn-quiet { background: transparent; border-color: transparent; padding-inline: 12px; }
+.btn-sm { min-height: 34px; padding: 0 14px; font-size: 14px; gap: 8px; }
+.btn-sm .chip-dot { width: 24px; height: 24px; margin-right: -10px; }
+.btn-icon { width: 40px; min-height: 40px; padding: 0; }
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover:not(:disabled) { background: var(--land-deep); }
+  .btn-ghost:hover:not(:disabled), .btn-quiet:hover:not(:disabled) { background: var(--water-deep); }
+  .btn-sun:hover:not(:disabled) { background: #e8d500; }
+  .btn-coral:hover:not(:disabled) { background: #f55a45; }
+  .btn-pond:hover:not(:disabled) { background: #1689ea; }
+  .btn:hover:not(:disabled) .chip-dot { transform: translateX(2px); }
+}
+
+.spinner {
+  width: 14px; height: 14px; border-radius: 50%;
+  border: 2px solid rgb(44 46 42 / 25%); border-top-color: var(--ink);
+  animation: spin 600ms linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ---------- Fields ---------- */
+.field { display: grid; gap: 7px; font-size: 14px; font-weight: 700; }
+.field input, .field select, .field textarea {
+  min-height: 46px; border: 1.5px solid var(--line-strong); border-radius: 999px;
+  padding: 0 18px; background: var(--paper); font-weight: 500; font-size: 15px; width: 100%;
+  transition: border-color var(--duration-fast) ease, box-shadow var(--duration-fast) ease;
+}
+.field textarea { border-radius: 20px; padding: 12px 18px; min-height: 96px; }
+.field input::placeholder, .field textarea::placeholder { color: var(--ink-faint); }
+.field input:focus, .field select:focus, .field textarea:focus {
+  outline: none; border-color: var(--ink); box-shadow: 0 0 0 4px rgb(142 212 98 / 45%);
+}
+.field small { color: var(--ink-soft); font-weight: 500; font-size: 13px; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.form-grid .wide { grid-column: 1 / -1; }
+
+.error-box {
+  background: var(--coral-soft); color: var(--coral-ink); border-radius: 20px; padding: 12px 16px;
+  font-size: 14px; font-weight: 600; border: 1.5px solid var(--coral);
+}
+.error-box small { display: block; color: var(--ink-soft); margin-top: 4px; font-size: 12px; font-weight: 500; }
+
+/* ---------- Sheets and ruled lists ---------- */
+.card { background: var(--paper); border: 1.5px solid var(--line); border-radius: var(--radius-sheet); }
+.card-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 22px 24px 6px; }
+.card-body { padding: 12px 24px 22px; }
+.link { color: var(--ink); font-weight: 700; text-decoration: underline; text-decoration-color: var(--land-deep); }
+.link:hover { text-decoration-color: var(--ink); }
+.empty-note { color: var(--ink-soft); font-size: 15px; text-align: center; padding: 28px 16px; margin: 0; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.table-wrap { overflow-x: auto; position: relative; }
+.data-table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.data-table th {
+  text-align: left; font-weight: 700; color: var(--ink-soft); font-size: 12px; text-transform: uppercase;
+  letter-spacing: 0.06em; padding: 18px 18px 10px; border-bottom: 1.5px solid var(--ink); white-space: nowrap;
+}
+.data-table td { padding: 14px 18px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.data-table tbody tr:last-child td { border-bottom: 0; }
+.data-table .wrap { white-space: normal; min-width: 200px; }
+@media (hover: hover) and (pointer: fine) {
+  .data-table tbody tr:hover td { background: rgb(245 241 228 / 70%); }
+}
+
+/* ---------- Capsule states: colour and line form together ---------- */
+.badge {
+  display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700;
+  padding: 3px 11px; border-radius: 999px; white-space: nowrap; border: 1.5px solid var(--ink); color: var(--ink);
+}
+.badge.low { background: var(--coral); }
+.badge.ok { background: var(--land); }
+.badge.brand { background: var(--pond); }
+.badge.amber { background: var(--sun); }
+/* Dashed means pending, and only pending: por enviar, recibido en parte, por aceptar, falta. */
+.badge.pending { background: var(--sun); border-style: dashed; }
+.badge.muted { background: transparent; color: var(--ink-soft); border-color: var(--line-strong); text-decoration: line-through; }
+.tag {
+  display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 9px; border-radius: 999px;
+  background: var(--water-deep); color: var(--ink-soft); white-space: nowrap;
+}
+.tag.brand { background: var(--pond-soft); color: var(--pond-ink); }
+.tag.warn { background: var(--coral-soft); color: var(--coral-ink); }
+
+.chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.chip {
+  min-height: 36px; padding: 0 16px; border-radius: 999px; border: 1.5px solid var(--line-strong);
+  background: transparent; font-weight: 700; font-size: 14px;
+  transition: background-color var(--duration-fast) ease, border-color var(--duration-fast) ease,
+    transform var(--duration-press) var(--ease-out);
+}
+.chip:active { transform: scale(0.97); }
+.chip[aria-pressed='true'] { background: var(--sun); border-color: var(--ink); }
+@media (hover: hover) and (pointer: fine) {
+  .chip:not([aria-pressed='true']):hover { border-color: var(--ink); }
+}
+
+/* Quantity blobs, the product convention: filled green = Repone suggests, outlined lilac = the owner
+   changed it, cream = current stock. */
+.qty-box {
+  display: inline-grid; place-items: center; min-width: 54px; height: 44px; padding: 0 10px;
+  border-radius: 48% 52% 46% 54% / 56% 46% 54% 44%; font-weight: 800; font-size: 17px;
+  font-variant-numeric: tabular-nums; border: 2px solid transparent;
+  transition: background-color var(--duration-fast) ease, border-color var(--duration-fast) ease;
+}
+.qty-box.suggested { background: var(--land); color: var(--ink); }
+.qty-box.adjusted { background: var(--lilac); color: var(--ink); border-color: var(--ink); }
+.qty-box.stock { background: var(--water-deep); color: var(--ink-soft); font-weight: 700; }
+.qty-box.learning { background: var(--water-deep); color: var(--ink-faint); text-decoration: line-through; }
+.qty-box.mini { min-width: 26px; height: 22px; font-size: 12px; padding: 0 6px; border-width: 1.5px; }
+
+/* ---------- Page frame ---------- */
+.page {
+  position: relative; padding: 8px 40px 72px; display: grid; grid-template-columns: minmax(0, 1fr);
+  gap: 28px; align-content: start; max-width: 1360px; margin: 0 auto;
+}
+.page-top { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; }
+.page-top h1 { margin: 0; font-size: 44px; line-height: 0.95; letter-spacing: -0.04em; font-weight: 800; }
+.page-top .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+/* Hero: the title on the water, the screen's key figure printed on the land of the coast. */
+.hero {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr); align-items: center;
+  gap: 40px; min-height: 380px; padding: 12px 0 8px;
+}
+.hero-copy { display: grid; gap: 18px; align-content: center; justify-items: start; }
+.hero-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.hero-figure { display: grid; gap: 8px; justify-items: start; padding-left: 12%; }
+.hero-figure .label { font-size: 16px; font-weight: 800; }
+.hero-figure .value { font-size: 88px; }
+.hero-figure .note { font-size: 16px; font-weight: 700; }
+@media (max-width: 900px) {
+  .hero { grid-template-columns: minmax(0, 1fr); min-height: 0; gap: 20px; }
+  /* On a phone the coast cannot sit behind the figure, so the figure gets its own lobe of land. */
+  .hero-figure {
+    padding: 28px 30px 30px; background: var(--hero-land, var(--land));
+    border-radius: 56px 72px 60px 84px / 64px 56px 80px 60px; justify-items: start;
+  }
+  .hero-figure .value { font-size: 60px; }
+}
+
+/* Inline figures as capsules, never a row of stat cards. */
+.stats { display: flex; gap: 10px; flex-wrap: wrap; }
+.stat {
+  display: inline-flex; gap: 8px; align-items: baseline; padding: 7px 16px; border-radius: 999px;
+  border: 1.5px solid var(--ink); background: transparent;
+}
+.stat span { color: var(--ink-soft); font-size: 13px; font-weight: 700; }
+.stat strong { font-size: 18px; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+.stat small { color: var(--ink-soft); font-size: 13px; }
+
+/* ---------- Skeleton ---------- */
+.skeleton { display: block; height: 12px; border-radius: 999px; background: var(--water-deep); animation: pulse 1.2s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity: 0.5; } }
+
+/* ---------- Dialogs ---------- */
+.backdrop { position: fixed; inset: 0; background: rgb(44 46 42 / 38%); display: grid; place-items: center; padding: 16px; z-index: 40; }
+.dialog-panel {
+  width: min(540px, 100%); max-height: calc(100vh - 32px); overflow-y: auto; padding: 30px; display: grid; gap: 18px;
+  background: var(--paper); border: 1.5px solid var(--ink); border-radius: 32px;
+  box-shadow: 0 30px 70px rgb(44 46 42 / 22%);
+}
+.dialog-panel.wide { width: min(760px, 100%); }
+.dialog-panel h2 { margin: 0; font-size: 28px; font-weight: 800; letter-spacing: -0.035em; line-height: 1; }
+.dialog-buttons { display: flex; justify-content: flex-end; gap: 10px; flex-wrap: wrap; }
+
+/* ---------- Transitions: enter with a strong ease-out, leave faster ---------- */
+.reveal-enter-active { transition: opacity var(--duration-base) var(--ease-out), transform var(--duration-base) var(--ease-out); }
+.reveal-leave-active { transition: opacity var(--duration-fast) ease; }
+.reveal-enter-from { opacity: 0; transform: translateY(-4px); }
+.reveal-leave-to { opacity: 0; }
+.modal-enter-active { transition: opacity var(--duration-base) var(--ease-out); }
+.modal-leave-active { transition: opacity var(--duration-fast) ease; }
+.modal-enter-active .dialog, .modal-enter-active .dialog-panel { transition: opacity var(--duration-base) var(--ease-out), transform var(--duration-base) var(--ease-out); }
+.modal-leave-active .dialog, .modal-leave-active .dialog-panel { transition: opacity var(--duration-fast) ease, transform var(--duration-fast) ease; }
+.modal-enter-from, .modal-leave-to { opacity: 0; }
+.modal-enter-from .dialog, .modal-enter-from .dialog-panel { opacity: 0; transform: translateY(10px) scale(0.96); }
+.modal-leave-to .dialog, .modal-leave-to .dialog-panel { opacity: 0; transform: scale(0.98); }
+
+@media (max-width: 900px) {
+  .page { padding: 4px 18px 120px; gap: 22px; }
+  .display { font-size: 44px; }
+  .page-top h1 { font-size: 34px; }
+  .form-grid { grid-template-columns: 1fr; }
+  .dialog-panel { padding: 22px; border-radius: 26px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn:active:not(:disabled), .chip:active { transform: none; }
+  .reveal-enter-from { transform: none; }
+  .modal-enter-from .dialog, .modal-enter-from .dialog-panel,
+  .modal-leave-to .dialog, .modal-leave-to .dialog-panel { transform: none; }
+  .skeleton { animation: none; }
+  .spinner { animation-duration: 1.5s; }
+}
